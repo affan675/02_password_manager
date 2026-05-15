@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAULT — Password Manager</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/cursor.css" />
+</head>
+<body>
+  <!-- Custom cursor canvas overlay (sits above everything, ignores pointer events) -->
+  <canvas id="cursorCanvas"></canvas>
+
+  <!-- ====================== LOCK SCREEN ====================== -->
+  <section id="lockScreen" class="screen lock-screen visible">
+    <div id="pinCard" class="glass-card pin-card">
+      <div class="lock-icon">🔐</div>
+      <h1 class="brand">VAULT</h1>
+      <p class="brand-sub">Enter your 6-digit PIN</p>
+
+      <div class="pin-row">
+        <input class="pin-box" type="password" inputmode="numeric" maxlength="1" autocomplete="off" />
+        <input class="pin-box" type="password" inputmode="numeric" maxlength="1" autocomplete="off" />
+        <input class="pin-box" type="password" inputmode="numeric" maxlength="1" autocomplete="off" />
+        <input class="pin-box" type="password" inputmode="numeric" maxlength="1" autocomplete="off" />
+        <input class="pin-box" type="password" inputmode="numeric" maxlength="1" autocomplete="off" />
+        <input class="pin-box" type="password" inputmode="numeric" maxlength="1" autocomplete="off" />
+      </div>
+
+      <button id="unlockBtn" class="btn btn-primary btn-block">UNLOCK</button>
+
+      <div id="pinError" class="pin-error">INVALID PIN</div>
+      <div id="attempts" class="attempts">Attempts: 0 / 5</div>
+      <div id="lockoutMsg" class="lockout"></div>
+    </div>
+  </section>
+
+  <!-- ====================== VAULT SCREEN ====================== -->
+  <section id="vaultScreen" class="screen vault-screen">
+    <header class="vault-header">
+      <h2 class="brand small">🔒 VAULT</h2>
+      <button id="lockBtn" class="btn btn-danger-outline">LOCK</button>
+    </header>
+
+    <main class="vault-main">
+      <!-- Add password panel -->
+      <div class="glass-card add-card">
+        <h3 class="section-title">Add a new password</h3>
+        <div class="form-grid">
+          <input id="siteInput" class="text-input" type="text" placeholder="Site / App name" />
+          <input id="userInput" class="text-input" type="text" placeholder="Username / Email" />
+          <div class="pass-input-wrap">
+            <input id="passInput" class="text-input mono" type="password" placeholder="Password" />
+            <button id="togglePass" class="icon-btn inline-toggle" type="button">👁️</button>
+          </div>
+        </div>
+
+        <div class="gen-row">
+          <span class="gen-label">Generate:</span>
+          <button id="genEasy"   class="btn btn-ghost">Easy</button>
+          <button id="genMedium" class="btn btn-ghost">Medium</button>
+          <button id="genStrong" class="btn btn-ghost">Strong</button>
+          <button id="saveBtn"   class="btn btn-primary save-btn">SAVE</button>
+        </div>
+      </div>
+
+      <!-- Password list -->
+      <div class="list-wrap">
+        <div id="passwordList" class="password-list"></div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-vault-icon">
+            <div class="ev-body"></div>
+            <div class="ev-shackle"></div>
+          </div>
+          <p>No passwords saved yet</p>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ====================== DELETE MODAL ====================== -->
+  <div id="deleteModal" class="modal-overlay">
+    <div class="glass-card modal-card">
+      <h3>Are you sure?</h3>
+      <p class="muted">This password will be permanently removed from your vault.</p>
+      <div class="modal-actions">
+        <button id="modalNo"  class="btn btn-ghost">NO</button>
+        <button id="modalYes" class="btn btn-danger">YES, DELETE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container (top-right) -->
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <!-- Scripts loaded in dependency order -->
+  <script src="js/pin-auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/password-manager.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>
